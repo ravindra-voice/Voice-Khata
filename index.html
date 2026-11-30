@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Khata</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge">
+          <img src="logo.png" alt="Voice Khata Logo" class="app-logo" />
+        </div>
+        <div>
+          <h1>Voice Khata</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <select id="langSelect" aria-label="Language">
+          <option value="hi-IN" selected>हिन्दी (HI)</option>
+          <option value="en-IN">English (EN)</option>
+        </select>
+        <button id="handsFreeBtn" class="pill-btn active-pill" type="button"></button>
+        <button id="undoBtn" class="pill-btn subtle" type="button"></button>
+      </div>
+    </header>
+
+    <div class="kpi-strip">
+      <div class="kpi">
+        <span data-i18n="totalCredit"></span>
+        <strong id="totalCreditStat" class="val-red">₹0</strong>
+      </div>
+      <div class="kpi">
+        <span data-i18n="totalPayment"></span>
+        <strong id="totalPaymentStat" class="val-green">₹0</strong>
+      </div>
+      <div class="kpi">
+        <span data-i18n="netPending"></span>
+        <strong id="netPendingStat" class="val-red">₹0</strong>
+      </div>
+      <div class="kpi">
+        <span data-i18n="customers"></span>
+        <strong id="customerCountStat">0</strong>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <section class="soundbox-panel">
+        <div class="soundbox-device">
+          <div class="speaker-grille">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="device-screen">
+            <div class="device-top-row">
+              <span id="statusBadge" class="status-pill"></span>
+              <span id="langBadge" class="lang-pill">HI-IN</span>
+            </div>
+            <div id="statusText" class="device-headline"></div>
+            <div id="transcriptText" class="device-sub"></div>
+          </div>
+
+          <button id="micBtn" class="big-mic" type="button">
+            <span id="micIcon">🎙️</span>
+            <span id="micLabel"></span>
+          </button>
+        </div>
+
+        <div class="voice-reply-card">
+          <div class="reply-top">
+            <span data-i18n="replyHeader" class="reply-label"></span>
+            <button id="replayBtn" class="mini-btn" type="button"></button>
+          </div>
+          <p id="replyText" class="reply-copy"></p>
+        </div>
+      </section>
+
+      <section class="ledger-col">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="customerListTitle"></h2>
+          </div>
+          <div id="customerList" class="list-stack"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="entryListTitle"></h2>
+          </div>
+          <div id="entryList" class="list-stack"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
